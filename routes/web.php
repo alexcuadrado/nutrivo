@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,10 +14,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+//Rutas login y register
+Auth::routes();
+
 Route::get('/', function () {
     return view('welcome');
 });
 
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+//Si se cambia la ruta del get, cambiarla tambien en App\Providers\RouteServiceProvider, en la linea -> public const HOME = '/inicio'
+Route::get('/inicio', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
