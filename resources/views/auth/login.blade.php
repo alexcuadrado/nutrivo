@@ -144,8 +144,4 @@
             </div>
         </div>
     </div>
-<<<<<<< HEAD
-@endsection
-=======
 </x-guest-layout>
->>>>>>> breeze
