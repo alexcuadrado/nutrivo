@@ -32,6 +32,7 @@
 </head>
 <body>
     <div id="app">
+
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">
@@ -85,10 +86,23 @@
                 </div>
             </div>
         </nav>
-
-        <main class="py-4">
+        
+        {{-- En la ruta login no queremos que haya pading arriba y abajo --}}
+        <main class={{ Request::route()->getName() == "login" ? "h-100" : "py-4" }}>
             @yield('content')
         </main>
     </div>
 </body>
 </html>
+
+@if (Request::route()->getName() == "login")
+<style>
+    body, html, #app {
+        height: 100%;
+    }
+    nav {
+        display: none!important;
+    }
+</style>
+    
+@endif
