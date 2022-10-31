@@ -1,0 +1,131 @@
+@font-face{
+    font-family:Mabry Pro;
+    src:url(https://assets.gumroad.com/packs/static/19db990205089207b039.woff2);
+}
+@font-face{
+    font-family:Mabry Pro;
+    src:url(https://assets.gumroad.com/packs/static/b155e959ca3c72194673.woff2);
+    font-style:italic;
+}
+@font-face{
+    font-family:Mabry Pro;
+    src:url(https://assets.gumroad.com/packs/static/f301b7100da17db3c2c0.woff2);
+    font-weight:700;
+}
+@font-face{
+    font-family:Mabry Pro;
+    src:url(https://assets.gumroad.com/packs/static/aaec7850d09c0889a8b5.woff2);
+    font-weight:700;
+    font-style:italic;
+}
+body{
+    background-color:#e7e5e4;
+}
+.button{
+    font-size:1rem;
+    line-height:1.5;
+    padding:.75rem 1rem;
+    border:solid .0625rem #000;
+    border-radius:.25rem;
+    font-family:Mabry Pro,sans-serif;
+    text-decoration: none;
+    cursor:pointer;
+    color:#fff;
+    background-color: #24272C;
+    width: 100%;
+}
+.button-facebook{
+    background-color:#4267b2;
+}
+.button-twitter{
+    background-color:#4a99e9;
+}
+.primario{
+    background-color: #FF90E8;
+    color: #24272C;
+}
+button{
+    transition: 0.25s;
+}
+button:hover {
+    box-shadow: 0.25em 0.25em #24272C;
+    transform: translate(-0.25em,-0.25em);
+}
+button:active {
+    transform: translate(0,0);
+    box-shadow: 0 0 #24272C;
+}
+fieldset {
+    font-family:Mabry Pro,sans-serif;
+}
+input{
+    outline:none;
+    padding:.75rem 1rem;
+    font-size:1rem;
+    line-height:1.5;
+    border:solid .0625rem #000;
+    border-radius:.25rem;
+    background-color:#fff;
+    color:#000;
+    width: 100%;
+}
+fieldset legend {
+    display: flex;
+    align-items: center;
+    position: relative;
+    font-weight: 500;
+    margin-bottom: 0.1rem;
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.5;
+    --line-height: 1.5rem;
+}
+
+
+input[type=checkbox]{
+    cursor:pointer;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    appearance:none;
+    height:1.5em;
+    width:1.5em;
+    border:solid .0625rem #000;
+    background:#fff;
+    flex-shrink:0;
+    font-size:1rem;
+    line-height:1.5;
+    --line-height:1.5rem;
+}
+input[type=checkbox]:checked{
+    background-color:#ff90e8;
+    color:#000;
+}
+input[type=checkbox]:disabled{
+    cursor:not-allowed;
+    opacity:.3;
+}
+input[role=switch]{
+    width:calc(3em - .375rem);
+    border-radius:10rem;
+    position:relative;
+    transition:all .2s;
+}
+input[role=switch]:after{
+    background:#000;
+    border-radius:10rem;
+    content:"";
+    height:calc(1.5em - .375rem);
+    width:calc(1.5em - .375rem);
+    position:absolute;
+    top:.125rem;
+    left:.1875rem;
+    transition:all .2s;
+}
+input[role=switch]:checked:after{
+    left:calc(100% - 1.5em + .1875rem);
+    background-color:currentColor;
+}
+input:read-only{
+    background-color:#f4f4f0;
+    color:#000;
+}
