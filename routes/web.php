@@ -13,12 +13,14 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+//Vista dashboard
 Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth','habits.filled'])->name('dashboard');
+
+//Vista formulario habitos
+Route::get('/form', function() {
+    return view('habitsForm');
+})->middleware(['auth'])->name('form');
 
 require __DIR__.'/auth.php';

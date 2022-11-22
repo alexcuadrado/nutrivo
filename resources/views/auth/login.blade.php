@@ -73,7 +73,7 @@
                     </div>
                 </div>
                 {{-- Iniciar sesion por API --}}
-                <div class="row social-auth pb-2">
+                {{-- <div class="row social-auth pb-2">
                     <div class="col-6">
                         <div class="social-auth">
                             <button class="button button-facebook">Inicia sesión con Facebook</button>
@@ -82,13 +82,13 @@
                     <div class="col-6">
                         <button class="button button-twitter">Inicia sesión con Twitter</button>
                     </div>
-                </div>
+                </div> --}}
                 {{-- Linea rara --}}
-                <div class="row my-lg-5 my-4">
+                {{-- <div class="row my-lg-5 my-4">
                     <div class="col">
                         <hr>
                     </div>
-                </div>
+                </div> --}}
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
                     {{-- Insertar correo electronico --}}
