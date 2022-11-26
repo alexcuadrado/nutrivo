@@ -17,7 +17,7 @@ class IsHabitsFormFilled
     public function handle(Request $request, Closure $next)
     {
         if (!Auth()->user()->habits_form_filled) {
-            return redirect()->route('form');
+            return redirect()->route('habitsForm');
         }
         return $next($request);
     }

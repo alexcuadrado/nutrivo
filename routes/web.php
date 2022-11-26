@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\HabitsFormController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,8 +20,11 @@ Route::get('/', function () {
 })->middleware(['auth','habits.filled'])->name('dashboard');
 
 //Vista formulario habitos
-Route::get('/form', function() {
-    return view('habitsForm');
-})->middleware(['auth'])->name('form');
+// Route::get('/form', function() {
+//     return view('habitsForm');
+// })->middleware(['auth'])->name('form');
+
+Route::get('/formulario', [HabitsFormController::class, 'create'])->name('habitsForm');
+Route::post('/formulario', [HabitsFormController::class, 'store'])->name('habitsForm.store');
 
 require __DIR__.'/auth.php';

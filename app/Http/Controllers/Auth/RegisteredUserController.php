@@ -13,6 +13,12 @@ use Illuminate\Validation\Rules;
 
 class RegisteredUserController extends Controller
 {
+
+    public function habitsFormFilled()
+    {
+        User::where('id',Auth()->id())->update(['habits_form_filled'=>'1']);
+    }
+    
     /**
      * Display the registration view.
      *

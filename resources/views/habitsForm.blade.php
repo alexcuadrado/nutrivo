@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-guest-layout>
     <x-slot name="header">
         <h2 class="text-xl font-semibold leading-tight text-gray-800">
             Formulario inicial
@@ -10,8 +10,14 @@
             <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
                 <div class="border-b border-gray-200 bg-white p-6">
                     FORM HERE!
+                    <form method="POST" action="{{ route('habitsForm.store') }}">
+                        @csrf
+                        <div class="col social-auth">
+                            <button type="submit" class="button w-auto">Guardar</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-guest-layout>
