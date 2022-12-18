@@ -129,3 +129,224 @@ input:read-only{
     background-color:#f4f4f0;
     color:#000;
 }
+
+
+
+/* 2 */
+
+
+@font-face {
+    font-family: 'Mabry Pro';
+    src: url('../fonts/MabryPro-Bold.eot');
+    src: local('Mabry Pro Bold'), local('MabryPro-Bold'),
+        url('../fonts/MabryPro-Bold.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/MabryPro-Bold.woff2') format('woff2'),
+        url('../fonts/MabryPro-Bold.woff') format('woff'),
+        url('../fonts/MabryPro-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mabry Pro';
+    src: url('../fonts/MabryPro-Medium.eot');
+    src: local('Mabry Pro Medium'), local('MabryPro-Medium'),
+        url('../fonts/MabryPro-Medium.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/MabryPro-Medium.woff2') format('woff2'),
+        url('../fonts/MabryPro-Medium.woff') format('woff'),
+        url('../fonts/MabryPro-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mabry Pro';
+    src: url('../fonts/MabryPro-Light.eot');
+    src: local('Mabry Pro Light'), local('MabryPro-Light'),
+        url('../fonts/MabryPro-Light.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/MabryPro-Light.woff2') format('woff2'),
+        url('../fonts/MabryPro-Light.woff') format('woff'),
+        url('../fonts/MabryPro-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mabry Pro';
+    src: url('../fonts/MabryPro-Regular.eot');
+    src: local('Mabry Pro'), local('MabryPro-Regular'),
+        url('../fonts/MabryPro-Regular.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/MabryPro-Regular.woff2') format('woff2'),
+        url('../fonts/MabryPro-Regular.woff') format('woff'),
+        url('../fonts/MabryPro-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+body {
+  background-color: #e7e5e4;
+  font-family:Mabry Pro,sans-serif;
+}
+
+.header{
+    height: 10vh;
+}
+.content{
+    height: 80vh;
+}
+
+.content::-webkit-scrollbar {
+  width: 0.3em;
+}
+ 
+.content::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+ 
+.content::-webkit-scrollbar-thumb {
+  background-color: #3c3e42;
+  outline: 0.5px solid #2d2e30;
+}
+
+.navigation{
+    height: 10vh;
+}
+
+.titulo > span {font-family: 'Mabry Pro';
+    font-weight: 300;
+    font-style: normal;}
+
+@media(max-width: 990px) {
+    .titulo > span {display:none;}
+}
+
+.progress{
+        background-color: #F8F8F8;
+    border-radius: 0rem;
+    border-color: #24272C;
+}
+
+.progress-bar {
+    background-color: #24272C;
+}
+
+.st-cell_basic {
+    text-align: center!important;
+  margin: 0;
+}
+input[type="radio"].st-Radio {
+  -webkit-appearance: none;
+  width: 1.25em;
+  height: 1.25em;
+  border: 1px solid darkgray;
+  border-radius: 0%;
+  outline: none;
+  padding: 0px;
+  /*box-shadow: 0 0 5px 0px gray inset;*/
+  cursor: pointer;
+}
+input[type="radio"].st-Radio:hover {
+  /*box-shadow: 0 0 5px 0px orange inset;*/
+}
+input[type="radio"].st-Radio:before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 20% auto;
+  border-radius: 0%;
+  margin-top: 0px;
+}
+
+input[type="radio"].st-Radio:checked:before {
+  /*background: lightgreen;
+  box-shadow: lime 0px 0px 3px 1px;*/
+  background: #24272C;
+}
+
+
+.button{
+     font-size:1rem;
+     line-height:1.5;
+     padding:.75rem 1rem;
+     border:solid .0625rem #000;
+     border-radius:.25rem;
+     font-family:Mabry Pro,sans-serif;
+     text-decoration: none;
+     cursor:pointer;
+     color:#fff;
+     background-color: #24272C;
+}
+ .button-facebook{
+     background-color:#4267b2;
+}
+ .button-twitter{
+     background-color:#4a99e9;
+}
+ .primario{
+     background-color: #FF90E8;
+     color: #24272C;
+}
+ button{
+     transition: 0.25s;
+}
+ button:hover {
+     box-shadow: 0.25em 0.25em #24272C;
+     transform: translate(-0.25em,-0.25em);
+}
+ button:active {
+     transform: translate(0,0);
+     box-shadow: 0 0 #24272C;
+}
+
+
+.periodos .nunca{
+width: 10%;
+vertical-align : middle;
+text-align:center;
+}
+.periodos .mensual{
+width: 12%;
+}
+.periodos .semanal{
+width: 24%;
+}
+.periodos .diario{
+width: 24%;
+}
+
+
+
+@media(max-width: 1200) {
+.periodos .nunca{
+width: 12%;
+}
+    .periodos .mensual{
+width: 9%;
+}
+.periodos .semanal{
+width: 18%;
+}
+.periodos .diario{
+width: 18%;
+}
+
+}
+
+
+
+.table th:first-child,
+.table td:first-child {
+  position: sticky;
+  left: 0;
+  background-color: #e7e5e4;
+  z-index: 99999;
+}
+
+

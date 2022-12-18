@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Form;
 use App\Models\User;
+use App\Models\FormData;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Auth\RegisteredUserController;
 
 class HabitsFormController extends Controller
 {
@@ -24,7 +27,8 @@ class HabitsFormController extends Controller
      */
     public function create()
     {
-        return view('habitsForm');
+        $grupoAlimentos = Form::where('name', 'Frecuencia de Consumo')->get(['questions']);
+        return view('habitsForm', compact('grupoAlimentos'));
     }
 
     /**
@@ -35,8 +39,25 @@ class HabitsFormController extends Controller
      */
     public function store(Request $request)
     {
-        //Guardar el formulario
-        app('App\Http\Controllers\Auth\RegisteredUserController')->habitsFormFilled();
+        //*HACER QUE TODOS LOS GRUPOS DE ALIMENTOS SEAN REQUIRED Y ENTRE 0-15
+        $form = Form::where('name', 'Frecuencia de Consumo')->first(['questions','id']); //Query del formulario
+        $grupoAlimentos = json_decode($form['questions']); //Query -> array
+        $grupoAlimentosValidate = collect();
+        foreach ($grupoAlimentos as $key => $alimento) {
+            // Cada alimento se pasa a sanake_case y se añade como key. En el value esta lo que se valida
+            $grupoAlimentosValidate->put(str_replace(' ', '_',$alimento), 'required|integer|between:0,16');
+        }
+        $validated = $request->validate($grupoAlimentosValidate->toArray()); //Validación
+
+        
+        //*GUARDADO DE DATOS RELLENADOS
+        $data = json_encode($request->except('_token'));
+        auth()->user()->formData()->create(['data' => $data,'form_id'=>$form['id']]);
+        // return json_decode($data, true)['Lácteos_enteros'];
+
+
+        //*GUARDAR EN BD QUE EL USUARIO YA HA RELLENADO EL FORMULARIO
+        (new RegisteredUserController)->habitsFormFilled();
         return redirect()->route('dashboard');
     }
 

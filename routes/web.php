@@ -17,14 +17,15 @@ use Illuminate\Support\Facades\Route;
 //Vista dashboard
 Route::get('/', function () {
     return view('dashboard');
-})->middleware(['auth','habits.filled'])->name('dashboard');
+})->middleware(['auth', 'habits.filled'])->name('dashboard');
 
 //Vista formulario habitos
-// Route::get('/form', function() {
-//     return view('habitsForm');
-// })->middleware(['auth'])->name('form');
+Route::middleware(['auth'])->group(function () {
+    // Route::get('/form', function () {
+    //     return redirect()->route('habitsForm');
+    // });
+    Route::get('/form/frecuencia-de-consumo', [HabitsFormController::class, 'create'])->name('habitsForm');
+    Route::post('/form/frecuencia-de-consumo', [HabitsFormController::class, 'store'])->name('habitsForm.store');
+});
 
-Route::get('/formulario', [HabitsFormController::class, 'create'])->name('habitsForm');
-Route::post('/formulario', [HabitsFormController::class, 'store'])->name('habitsForm.store');
-
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
